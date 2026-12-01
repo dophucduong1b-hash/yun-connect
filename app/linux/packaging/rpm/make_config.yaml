@@ -1,0 +1,28 @@
+display_name: YunConnect
+packager: Yunzy
+packagerEmail: contact@yunzy.app
+url: https://github.com/dophucduong1b-hash/yun-connect
+buildArch: x86_64
+license: Apache-2.0
+
+icon: assets/img/logo-512.png
+
+requires:
+  - libappindicator-gtk3
+  - xdg-user-dirs
+
+keywords:
+  - Sharing
+  - LAN
+  - Files
+
+generic_name: Cross-platform local network file sharing
+summary: Share files easily with YunConnect by Yunzy
+group: Applications/Utilities
+
+categories:
+  - GTK
+  - FileTransfer
+  - Utility
+
+startup_notify: true

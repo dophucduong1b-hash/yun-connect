@@ -1,0 +1,142 @@
+name: Build YunConnect Releases
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: "3.41.9"
+
+jobs:
+  build-android:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup Rust & Android targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+
+      - name: Dependencies
+        run: |
+          (cd app && flutter pub get)
+          (cd packages/localsend_isolates/rust_builder/cargokit/build_tool && flutter pub get)
+
+      - name: Build Android APK
+        working-directory: app
+        run: flutter build apk --release
+
+      - name: Rename APK
+        run: cp app/build/app/outputs/flutter-apk/app-release.apk YunConnect-3.0.0.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yunconnect-android-apk
+          path: YunConnect-3.0.0.apk
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup Rust & macOS targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Dependencies
+        run: |
+          (cd app && flutter pub get)
+          (cd packages/localsend_isolates/rust_builder/cargokit/build_tool && flutter pub get)
+
+      - name: Build macOS release
+        working-directory: app
+        run: flutter build macos --release
+
+      - name: Verify entitlements & ad-hoc sign
+        run: |
+          APP_PATH="app/build/macos/Build/Products/Release/YunConnect.app"
+          if grep -qE "application-groups|keychain-access-groups|get-task-allow" app/macos/Runner/Release.entitlements; then
+            echo "ERROR: Forbidden entitlement found in Release.entitlements!"
+            exit 1
+          fi
+          xattr -cr "$APP_PATH"
+          codesign --force --deep --sign - --entitlements app/macos/Runner/Release.entitlements "$APP_PATH"
+          codesign --verify --deep --strict "$APP_PATH"
+          codesign -d --entitlements :- "$APP_PATH"
+
+      - name: Package DMG
+        run: |
+          mkdir -p dmg_stage
+          cp -R "app/build/macos/Build/Products/Release/YunConnect.app" dmg_stage/
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create -volname "YunConnect" -srcfolder dmg_stage -ov -format UDZO YunConnect-3.0.0.dmg
+          hdiutil verify YunConnect-3.0.0.dmg
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yunconnect-macos-dmg
+          path: YunConnect-3.0.0.dmg
+
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Enable long paths
+        run: git config --system core.longpaths true
+
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Dependencies
+        run: |
+          cd app
+          flutter pub get
+          cd ../packages/localsend_isolates/rust_builder/cargokit/build_tool
+          flutter pub get
+
+      - name: Build Windows release
+        working-directory: app
+        run: flutter build windows --release
+
+      - name: Package Windows ZIP & Installer EXE
+        run: |
+          $payload = "${{ runner.temp }}\inno"
+          $result = "${{ runner.temp }}\inno-result"
+          New-Item -ItemType Directory -Force -Path $payload | Out-Null
+          New-Item -ItemType Directory -Force -Path $result | Out-Null
+          Copy-Item -Path "app\build\windows\x64\runner\Release\*" -Destination $payload -Recurse -Force
+          Copy-Item -Path "app\assets\packaging\logo.ico" -Destination $payload -Force
+          Compress-Archive -Path "$payload\*" -DestinationPath "YunConnect-3.0.0-windows.zip" -Force
+          iscc /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\yunconnect_inno.iss
+          Copy-Item -Path "$result\YunConnect-Setup-3.0.0.exe" -Destination "YunConnect-Setup-3.0.0.exe" -Force
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yunconnect-windows
+          path: |
+            YunConnect-Setup-3.0.0.exe
+            YunConnect-3.0.0-windows.zip
