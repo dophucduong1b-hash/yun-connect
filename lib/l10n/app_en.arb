@@ -1,0 +1,189 @@
+{
+  "@@locale": "en",
+  "appTitle": "YunConnect",
+  "tabReceive": "Receive",
+  "tabSend": "Send",
+  "tabHistory": "History",
+  "tabSettings": "Settings",
+  "shortCode": "Short code",
+  "statusOn": "Running",
+  "statusOff": "Stopped",
+  "statusError": "Error",
+  "serverPortHint": "Port {port} is busy or blocked.",
+  "@serverPortHint": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "noNetwork": "No LAN/Wi-Fi",
+  "fingerprintLabel": "Fingerprint (SHA-256)",
+  "deviceInfoTitle": "Device & Security",
+  "ipAddressLabel": "IP address",
+  "copy": "Copy",
+  "copied": "Copied",
+  "paste": "Paste",
+  "close": "Close",
+  "refresh": "Refresh",
+  "enterIp": "Enter IP",
+  "scanning": "Scanning...",
+  "noDevicesFound": "No devices found",
+  "noDevicesHint": "Same Wi-Fi? Try entering IP",
+  "enterIpTitle": "Add device",
+  "enterIpLabel": "IP or IP:port",
+  "invalidIp": "Invalid IP or port",
+  "cancel": "Cancel",
+  "connect": "Connect",
+  "connecting": "Connecting...",
+  "deviceAdded": "Added {alias}",
+  "@deviceAdded": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceUnreachable": "Device unreachable",
+  "fingerprintMismatch": "Certificate fingerprint mismatch!",
+  "sourceMulticast": "Multicast",
+  "sourceScan": "Scan",
+  "sourceManual": "Manual",
+  "stage2Notice": "File transfer ready.",
+  "aliasSetting": "Device name",
+  "editAlias": "Rename",
+  "save": "Save",
+  "aliasSaved": "Device name saved",
+  "aliasValidation": "1 to 64 characters required.",
+  "portLabel": "Port",
+  "securityLabel": "Security",
+  "securityValue": "Offline · HTTPS",
+  "loadingIdentity": "Preparing certificate...",
+  "identityError": "Certificate error",
+  "retry": "Retry",
+  "pickFiles": "Files",
+  "pickFolder": "Folder",
+  "pickText": "Text",
+  "pickLink": "Link",
+  "pickClipboard": "Clipboard",
+  "clipboardEmpty": "Clipboard is empty",
+  "addedToQueue": "Added — tap a device to send",
+  "itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreDevices": "+{count} more devices",
+  "@moreDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCount": "{count} selected",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clear": "Clear",
+  "sendTextTitle": "Send text",
+  "sendTextHint": "Enter or paste text",
+  "sendLinkTitle": "Send link",
+  "sendLinkHint": "https://example.com",
+  "invalidLink": "Enter a valid link",
+  "add": "Add",
+  "sendNow": "Send",
+  "sendTo": "Send to {alias}",
+  "@sendTo": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  },
+  "incomingTransfer": "Incoming",
+  "accept": "Accept",
+  "decline": "Decline",
+  "waitingApproval": "Waiting for acceptance...",
+  "sending": "Sending",
+  "receiving": "Receiving",
+  "transferCompleted": "Completed",
+  "transferDeclined": "Declined",
+  "transferCancelled": "Cancelled",
+  "transferFailed": "Transfer failed",
+  "savedToDownloads": "Saved to Download/YunConnect",
+  "done": "Done",
+  "receivedText": "Received text",
+  "folderEmpty": "Folder is empty",
+  "historyEmpty": "No transfers yet",
+  "filterAll": "All",
+  "filterReceived": "Received",
+  "filterSent": "Sent",
+  "clearHistory": "Clear history",
+  "clearHistoryConfirm": "Delete all local transfer history?",
+  "delete": "Delete",
+  "justNow": "Just now",
+  "minutesAgo": "{count}m ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count}h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToReceive": "Ready to receive",
+  "receiveAccept": "Accept",
+  "saveFolder": "Save folder",
+  "autoAccept": "Auto accept",
+  "visibleOnNetwork": "Visible on network",
+  "appearance": "Appearance",
+  "themeAuto": "Auto",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "sendingPanel": "Sending",
+  "waitingStatus": "Waiting",
+  "openFolder": "Open folder",
+  "clipboardPickerTitle": "Select from Clipboard",
+  "clipboardPasteHint": "Tap here to paste from keyboard or system clipboard",
+  "clipboardCurrentTag": "Current",
+  "clipboardSelectPrompt": "Select one or more items below to send:",
+  "openWinClipboard": "Open Clipboard (Win+V)",
+  "dropFilesHint": "Drop file or multiple files here to send",
+  "droppedAdded": "Added {count} items — tap a device to send",
+  "@droppedAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resetDefaultFolder": "Default",
+  "pickCustomFolder": "Choose folder",
+  "yesterday": "Yesterday",
+  "sandboxClipboardHint": "File is outside macOS sandbox access — drag & drop it into the app or use Files",
+  "quickShareLabel": "Android Quick Share",
+  "quickShareDesc": "Receive directly from Android Quick Share",
+  "webDropLabel": "Web Drop (QR)",
+  "webDropDesc": "Receive from iPhone/Mac Safari without installing an app",
+  "webDropTitle": "Web Drop · Scan QR",
+  "webDropSubtitle": "Open on iPhone, Mac, or any browser on the same Wi-Fi to send files or text:",
+  "pinCodeLabel": "PIN",
+  "shareAirDrop": "AirDrop",
+  "rustEngineActive": "Rust High-Speed Core",
+  "dartEngineActive": "Standard Dart Core"
+}

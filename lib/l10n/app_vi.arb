@@ -1,0 +1,189 @@
+{
+  "@@locale": "vi",
+  "appTitle": "YunConnect",
+  "tabReceive": "Nhận",
+  "tabSend": "Gửi",
+  "tabHistory": "Lịch sử",
+  "tabSettings": "Cài đặt",
+  "shortCode": "Mã đối chiếu",
+  "statusOn": "Đang chạy",
+  "statusOff": "Đã tắt",
+  "statusError": "Lỗi",
+  "serverPortHint": "Cổng {port} đang bận hoặc bị chặn.",
+  "@serverPortHint": {
+    "placeholders": {
+      "port": {
+        "type": "int"
+      }
+    }
+  },
+  "noNetwork": "Chưa có mạng LAN",
+  "fingerprintLabel": "Fingerprint (SHA-256)",
+  "deviceInfoTitle": "Thiết bị & Bảo mật",
+  "ipAddressLabel": "Địa chỉ IP",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "paste": "Dán",
+  "close": "Đóng",
+  "refresh": "Làm mới",
+  "enterIp": "Nhập IP",
+  "scanning": "Đang quét...",
+  "noDevicesFound": "Chưa thấy thiết bị",
+  "noDevicesHint": "Cùng Wi-Fi? Thử nhập IP",
+  "enterIpTitle": "Thêm thiết bị",
+  "enterIpLabel": "IP hoặc IP:port",
+  "invalidIp": "IP hoặc cổng không hợp lệ",
+  "cancel": "Hủy",
+  "connect": "Kết nối",
+  "connecting": "Đang kết nối...",
+  "deviceAdded": "Đã thêm {alias}",
+  "@deviceAdded": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceUnreachable": "Không kết nối được",
+  "fingerprintMismatch": "Cảnh báo: fingerprint không khớp!",
+  "sourceMulticast": "Multicast",
+  "sourceScan": "Quét mạng",
+  "sourceManual": "Thủ công",
+  "stage2Notice": "Sẵn sàng gửi tệp.",
+  "aliasSetting": "Tên thiết bị",
+  "editAlias": "Đổi tên",
+  "save": "Lưu",
+  "aliasSaved": "Đã lưu tên thiết bị",
+  "aliasValidation": "Cần dài từ 1 đến 64 ký tự.",
+  "portLabel": "Cổng",
+  "securityLabel": "Bảo mật",
+  "securityValue": "Offline · HTTPS",
+  "loadingIdentity": "Đang khởi tạo chứng chỉ...",
+  "identityError": "Lỗi chứng chỉ bảo mật",
+  "retry": "Thử lại",
+  "pickFiles": "File",
+  "pickFolder": "Thư mục",
+  "pickText": "Văn bản",
+  "pickLink": "Link",
+  "pickClipboard": "Clipboard",
+  "clipboardEmpty": "Clipboard trống",
+  "addedToQueue": "Đã thêm — chạm thiết bị để gửi",
+  "itemsCount": "{count} mục",
+  "@itemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moreDevices": "+{count} thiết bị khác",
+  "@moreDevices": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectedCount": "Đã chọn {count}",
+  "@selectedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clear": "Xóa",
+  "sendTextTitle": "Gửi văn bản",
+  "sendTextHint": "Nhập hoặc dán nội dung",
+  "sendLinkTitle": "Gửi liên kết",
+  "sendLinkHint": "https://example.com",
+  "invalidLink": "Nhập liên kết hợp lệ",
+  "add": "Thêm",
+  "sendNow": "Gửi ngay",
+  "sendTo": "Gửi tới {alias}",
+  "@sendTo": {
+    "placeholders": {
+      "alias": {
+        "type": "String"
+      }
+    }
+  },
+  "incomingTransfer": "Yêu cầu nhận",
+  "accept": "Chấp nhận",
+  "decline": "Từ chối",
+  "waitingApproval": "Đang chờ chấp nhận...",
+  "sending": "Đang gửi",
+  "receiving": "Đang nhận",
+  "transferCompleted": "Hoàn tất",
+  "transferDeclined": "Đã từ chối",
+  "transferCancelled": "Đã hủy",
+  "transferFailed": "Truyền thất bại",
+  "savedToDownloads": "Đã lưu vào Download/YunConnect",
+  "done": "Xong",
+  "receivedText": "Văn bản đã nhận",
+  "folderEmpty": "Thư mục trống",
+  "historyEmpty": "Chưa có lịch sử truyền",
+  "filterAll": "Tất cả",
+  "filterReceived": "Đã nhận",
+  "filterSent": "Đã gửi",
+  "clearHistory": "Xóa lịch sử",
+  "clearHistoryConfirm": "Xóa toàn bộ lịch sử truyền trên máy này?",
+  "delete": "Xóa",
+  "justNow": "Vừa xong",
+  "minutesAgo": "{count} phút trước",
+  "@minutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{count} giờ trước",
+  "@hoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "readyToReceive": "Sẵn sàng nhận",
+  "receiveAccept": "Nhận",
+  "saveFolder": "Thư mục lưu",
+  "autoAccept": "Tự động nhận",
+  "visibleOnNetwork": "Hiển thị trên mạng",
+  "appearance": "Giao diện",
+  "themeAuto": "Tự động",
+  "themeLight": "Sáng",
+  "themeDark": "Tối",
+  "sendingPanel": "Đang gửi",
+  "waitingStatus": "Đang chờ",
+  "openFolder": "Mở trong thư mục",
+  "clipboardPickerTitle": "Chọn từ Clipboard",
+  "clipboardPasteHint": "Chạm vào đây để dán từ bàn phím hoặc Clipboard hệ thống",
+  "clipboardCurrentTag": "Hiện tại",
+  "clipboardSelectPrompt": "Chọn một hoặc nhiều mục bên dưới để gửi:",
+  "openWinClipboard": "Mở Clipboard (Win+V)",
+  "dropFilesHint": "Thả file hoặc nhiều file vào đây để gửi",
+  "droppedAdded": "Đã thêm {count} mục — chạm thiết bị để gửi",
+  "@droppedAdded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resetDefaultFolder": "Mặc định",
+  "pickCustomFolder": "Chọn thư mục",
+  "yesterday": "Hôm qua",
+  "sandboxClipboardHint": "Tệp đang ở ngoài thư mục cho phép của macOS — hãy kéo thả thẳng vào app hoặc chọn qua nút File",
+  "quickShareLabel": "Chia sẻ nhanh Android",
+  "quickShareDesc": "Nhận trực tiếp từ Android Quick Share",
+  "webDropLabel": "Web Drop (QR)",
+  "webDropDesc": "Nhận từ iPhone/Mac qua Safari không cần cài app",
+  "webDropTitle": "Web Drop · Quét mã QR",
+  "webDropSubtitle": "Mở địa chỉ này trên iPhone, Mac hoặc trình duyệt cùng Wi-Fi để gửi file hoặc văn bản:",
+  "pinCodeLabel": "Mã PIN",
+  "shareAirDrop": "AirDrop",
+  "rustEngineActive": "Lõi Rust tốc độ cao",
+  "dartEngineActive": "Lõi Dart tiêu chuẩn"
+}
