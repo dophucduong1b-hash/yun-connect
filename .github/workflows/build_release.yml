@@ -41,7 +41,7 @@ jobs:
       - name: Rename APK
         run: cp app/build/app/outputs/flutter-apk/app-release.apk YunConnect-3.0.0.apk
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: yunconnect-android-apk
           path: YunConnect-3.0.0.apk
@@ -90,7 +90,7 @@ jobs:
           hdiutil create -volname "YunConnect" -srcfolder dmg_stage -ov -format UDZO YunConnect-3.0.0.dmg
           hdiutil verify YunConnect-3.0.0.dmg
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: yunconnect-macos-dmg
           path: YunConnect-3.0.0.dmg
@@ -134,7 +134,7 @@ jobs:
           iscc /DSkipSignTool "/DPayloadDir=$payload" "/DResultDir=$result" support\scripts\yunconnect_inno.iss
           Copy-Item -Path "$result\YunConnect-Setup-3.0.0.exe" -Destination "YunConnect-Setup-3.0.0.exe" -Force
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: yunconnect-windows
           path: |
